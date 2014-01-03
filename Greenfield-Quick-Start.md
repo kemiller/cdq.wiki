@@ -1,4 +1,3 @@
-
 This is designed to be a super-streamlined process to get you working with CDQ
 in a brand new application.  It leaves a lot out, but it's the fastest way to
 kick the tires.
