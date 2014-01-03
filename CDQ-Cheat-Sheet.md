@@ -1,4 +1,3 @@
-
 ## General
 
 ```ruby
@@ -22,10 +21,22 @@ Author.where(:name).contains("A").offset(10).first
 
 # Conjuctions
 Author.where(:name).contains("Emily").and.contains("Dickinson")
-Author.where(:name).starts_with("E").or(:pubcount).eq(1)
+Author.where(:name).starts_with("E").or(:pub_count).eq(1)
 
 # Nested Conjuctions
-Author.where(:name).contains("Emily").and(cdq(:pubcount).gt(100).or.lt(10))
+Author.where(:name).contains("Emily").and(cdq(:pub_count).gt(100).or.lt(10))
+
+# Relationships
+Author.first.publications.offset(2).limit(1)
+cdq(emily_dickinson).publications.where(:type).eq('poetry')
+```
+
+## Scopes
+
+```ruby
+class Author < CDQManagedObject
+  scope :prolific, where(:pub_count).gt(50)
+end
 ```
 
 ## Operators
