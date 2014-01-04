@@ -12,19 +12,6 @@ $ cdq init
 $ bundle install
 ```
 
-After you ran ```cdq init``` it told you to go add some things to your AppDelegate.  You can just make it look like this:
-
-```ruby
-class AppDelegate
-  include CDQ
-
-  def application(application, didFinishLaunchingWithOptions:launchOptions)
-    cdq.setup
-    true
-  end
-end
-```
-
 ## Schema
 
 Now go edit schemas/0001_initial.rb.  There's some commented-out example code
