@@ -10,6 +10,30 @@ cdq.contexts.new(type)   # Create a new context and push it onto the stack
 cdq.save                 # Save all contexts on the stack
 ```
 
+## Object Lifecycle
+
+### Creating
+```ruby
+  Author.create(name: "Le Guin", publish_count: 150, first_published: 1970)
+  Author.create(name: "Shakespeare", publish_count: 400, first_published: 1550)
+  Author.create(name: "Blake", publish_count: 100, first_published: 1778)
+  cdq.save
+```
+
+### Updating
+```ruby
+  author = Author.first
+  author.name = "Ursula K. Le Guin"
+  cdq.save
+```
+
+### Deleting
+```ruby
+  author = Author.first
+  author.destroy
+  cdq.save
+```
+
 ## Queries
 
 ```ruby
