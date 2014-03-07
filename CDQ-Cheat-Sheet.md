@@ -53,6 +53,10 @@ Author.where(:name).contains("Emily").and(cdq(:pub_count).gt(100).or.lt(10))
 # Relationships
 Author.first.publications.offset(2).limit(1)
 cdq(emily_dickinson).publications.where(:type).eq('poetry')
+
+# Sorting
+Author.sort_by(:name)
+Author.sort_by(:name, order: :descending, case_insensitive: true)
 ```
 
 ## Scopes
