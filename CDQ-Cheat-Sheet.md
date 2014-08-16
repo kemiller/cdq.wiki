@@ -46,6 +46,7 @@ Author.where(:name).contains("A").offset(10).first
 # Conjuctions
 Author.where(:name).contains("Emily").and.contains("Dickinson")
 Author.where(:name).starts_with("E").or(:pub_count).eq(1)
+Post.where(:date).ge(start_date).and.le(end_date) # gt, ge (greater or equal), lt, le (less or equal)
 
 # Nested Conjuctions
 Author.where(:name).contains("Emily").and(cdq(:pub_count).gt(100).or.lt(10))
