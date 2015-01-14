@@ -42,7 +42,7 @@ use of the `new` method is confusing.  So starting in version 1.0, this how you
 would do the same thing:
 
 ```ruby
-    cdq.contexts.background do
+    cdq.background do
       # your stuff
 
       cdq.save(always_wait: true)  # only save the current thread's stack
@@ -83,9 +83,13 @@ Putting them together:
   cdq.contexts.push(:main)
   cdq.contexts.push(:private, named: :network)
 
-  cdq.contexts.on(:network) do
+  cdq.contexts.on(:network) do |network_context|
     # stuff
-    cdq.contexts.network.save(nil)
+    cdq.save(network_context, always_wait: true)
+    
+    cdq.contexts.on(:main) do
+      cdq.save
+    end
   end
 
 ```
