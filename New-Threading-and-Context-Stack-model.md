@@ -48,9 +48,7 @@ would do the same thing:
       cdq.save(always_wait: true)  # only save the current thread's stack
 
       # Go save the main context on the main thread (optional)
-      Dispatch::Queue.main.async do
-        cdq.save
-      end
+      cdq.save(:main)
     end
 ```
 
@@ -86,10 +84,7 @@ Putting them together:
   cdq.contexts.on(:network) do |network_context|
     # stuff
     cdq.save(network_context, always_wait: true)
-    
-    cdq.contexts.on(:main) do
-      cdq.save
-    end
+    cdq.save(:main)
   end
 
 ```
