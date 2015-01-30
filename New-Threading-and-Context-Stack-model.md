@@ -68,8 +68,8 @@ already work that way, but we've added some support to make it easier.
 The first is *named contexts*.  Named contexts are available directly off of the
 contexts object, like so: `cdq.contexts.network`.  They may or may not exist in
 the context stack.  If they're not on the stack, you'll have to save them
-directly: `cdq.contexts.network.save(nil)` (except you probably want to pass in
-an error object instead of nil).  Named contexts are global and permanent.
+directly: `cdq.contexts.network.save(nil)`, or use a handy new shortcut: `cdq.save(:network)`.  
+Named contexts are global and permanent.
 
 The second is the `on` method, which is a bit of syntactic sugar for calling
 `performBlock` as required for private contexts.  
