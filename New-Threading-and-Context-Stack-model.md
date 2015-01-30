@@ -77,7 +77,7 @@ The second is the `on` method, which is a bit of syntactic sugar for calling
 Putting them together:
 
 ```ruby
-  cdq.contexts.push(:private)
+  cdq.contexts.push(:root)
   cdq.contexts.push(:main)
   cdq.contexts.push(:private, named: :network)
 
@@ -91,4 +91,6 @@ Putting them together:
 
 As you may have noticed, we've also added symbol shortcuts for concurrency
 types, so you can use `:private` and `:main` in place of the verbose cocoa
-constants.
+constants.  Since there should only ever be one, any context of type `:main`
+implicitly names itself `main`.  There's also a special synonym of `:private`
+called `:root` that also implicitly names itself.
