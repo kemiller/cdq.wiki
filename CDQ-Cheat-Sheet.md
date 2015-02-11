@@ -45,7 +45,7 @@ Author.where(:name).contains("A").offset(10).first
 
 # Conjuctions
 Author.where(:name).contains("Emily").and.contains("Dickinson")
-Author.where(:name).starts_with("E").or(:pub_count).eq(1)
+Author.where(:name).begins_with("E").or(:pub_count).eq(1)
 Post.where(:date).ge(start_date).and.le(end_date) # gt, ge (greater or equal), lt, le (less or equal)
 
 # Nested Conjuctions
@@ -73,12 +73,12 @@ end
 Many short-form operators also have verbose equivalents.
 
 ```
-eq (equal)                        
-ne (not_equal)                    
-lt (less_than)                    
-le (less_than_or_equal)           
-gt (greater_than)                 
-ge (greater_than_or_equal)        
+eq (equal)
+ne (not_equal)
+lt (less_than)
+le (less_than_or_equal)
+gt (greater_than)
+ge (greater_than_or_equal)
 contains
 matches
 in
