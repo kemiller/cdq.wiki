@@ -1,6 +1,3 @@
-> **This is a preliminary draft.**  If you have stumbled across this page,
-> please don't take anything here as gospel or final, and please don't share
-> it.
 
 One of the primary pieces of confusion about how to use CDQ comes up around
 threading, specifically, doing work anywhere but the main thread.  The CDQ API
