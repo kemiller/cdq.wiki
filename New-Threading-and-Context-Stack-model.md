@@ -1,7 +1,7 @@
 
 One of the primary pieces of confusion about how to use CDQ comes up around
 threading, specifically, doing work anywhere but the main thread.  The CDQ API
-hasn't supported it very well, and this release aims to fix that.  
+hasn't supported it very well, and starting in 1.0, we aim to fix that.  
 
 ## One-off Worker Tasks
 
