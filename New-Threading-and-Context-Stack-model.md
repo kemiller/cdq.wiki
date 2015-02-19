@@ -7,7 +7,7 @@ hasn't supported it very well, and starting in 1.0, we aim to fix that.
 
 There are two basic models for working in the background: persistent threads,
 and one-off asynchronous tasks.  We're going to look at the latter first.
-Here's what you have to do today:
+Here's what you had to do in 0.x:
 
 ```ruby
 
