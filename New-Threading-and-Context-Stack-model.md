@@ -57,7 +57,7 @@ it onto the stack.
 ## Persistent background threads
 
 One-off tasks are generally the way to go for most things because they're
-simple, but sometimes you need so keep state between tasks.  The other model is
+simple, but sometimes you need so keep state between tasks.  So the model for that is
 to have a persistent thread in the background which will update data
 periodically, such as a network listener.  Core Data's private queue contexts
 already work that way, but we've added some support to make it easier.  
