@@ -78,9 +78,9 @@ Putting them together:
   cdq.contexts.push(:main)
   cdq.contexts.push(:private, named: :network)
 
-  cdq.contexts.on(:network) do |network_context|
+  cdq.contexts.on(:network) do
     # stuff
-    cdq.save(network_context, always_wait: true)
+    cdq.save(:network, always_wait: true)
     cdq.save(:main)
   end
 
